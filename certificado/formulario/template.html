@@ -76,12 +76,8 @@ td img{width:38px;height:38px;object-fit:cover;border-radius:5px;display:block}
      </div>
      <label for="cidade">Cidade</label>
      <input id="cidade" maxlength="40" placeholder="Ex.: São Paulo - SP">
-     <div class="row2">
-       <div><label for="reg">Nº do registro</label><input id="reg" maxlength="12"></div>
-       <div><label for="livro">Livro</label><input id="livro" maxlength="8"></div>
-     </div>
-     <label for="pastor">Nome do pastor (opcional)</label>
-     <input id="pastor" maxlength="50" placeholder="Aparece abaixo da assinatura">
+     <label for="pastor">Nome do pastor (assinatura)</label>
+     <input id="pastor" maxlength="50" value="Daude de Lima Júnior">
      <label for="foto">Foto do batismo</label>
      <label class="drop" for="foto"><img id="thumb" alt=""><span id="dropt">Escolher foto (JPG ou PNG)</span></label>
      <input id="foto" type="file" accept="image/*" class="hide">
@@ -104,7 +100,7 @@ td img{width:38px;height:38px;object-fit:cover;border-radius:5px;display:block}
     <span class="grow"></span><span class="hint" id="selinfo"></span>
   </div>
   <div id="exmsg" role="status"></div>
-  <div class="tablewrap"><table><thead><tr><th><input type="checkbox" id="all" aria-label="Selecionar todos" style="width:auto"></th><th>Foto</th><th>Nome</th><th>Data</th><th>Cidade</th><th>Reg.</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="tablewrap"><table><thead><tr><th><input type="checkbox" id="all" aria-label="Selecionar todos" style="width:auto"></th><th>Foto</th><th>Nome</th><th>Data</th><th>Cidade</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
   <div class="empty hide" id="vazio">Nenhum cadastro recebido ainda. Compartilhe este link para começar a receber.</div>
  </section>
 </main>
@@ -148,11 +144,11 @@ const CERT_CSS=`
 .cert .verse .lemb{display:block;font-style:normal;font-weight:600;color:var(--teal-l);font-size:4.2mm;margin-bottom:1mm}
 .cert.ph .verse .lemb{font-size:3.8mm}
 .cert .verse span{display:block;font-family:'Cinzel',serif;font-style:normal;font-size:2.9mm;letter-spacing:.3em;color:var(--gold-d);margin-top:.8mm}
-.cert .foot{position:absolute;left:0;right:0;bottom:6mm;display:flex;justify-content:space-between;align-items:flex-end}
+.cert .foot{position:absolute;left:0;right:0;bottom:6mm;display:flex;justify-content:flex-end;align-items:flex-end}
 .cert .sig{width:74mm;text-align:center}.cert .sig .line{border-top:.3mm solid var(--teal);margin-bottom:1.2mm}
 .cert .sig strong{display:block;font-family:'Cinzel',serif;font-size:3.1mm;letter-spacing:.2em;color:var(--teal);font-weight:600}
 .cert .sig span{font-style:italic;font-size:3.5mm;color:#5a7477}
-.cert .seal{position:absolute;left:50%;bottom:19mm;transform:translateX(-50%);width:30mm;height:30mm;filter:drop-shadow(0 1mm 1.4mm rgba(80,55,10,.35))}
+.cert .seal{position:absolute;left:65mm;bottom:19mm;transform:translateX(-50%);width:30mm;height:30mm;filter:drop-shadow(0 1mm 1.4mm rgba(80,55,10,.35))}
 /* modo com foto */
 .cert.ph .logo{width:16mm;height:16mm;border-radius:3.6mm}
 .cert.ph .church{margin-top:1.4mm;font-size:3.2mm}.cert.ph .church small{font-size:3.2mm}
@@ -233,21 +229,21 @@ function certHTML(e,uid){
   <div class="content"><img class="logo" src="${LOGO}" alt="IBASE"><div class="church">IBASE<small>Igreja Batista Shalom Ebenezer</small></div>
    <div class="rule"><i></i><b></b><i></i></div><h1>CERTIFICADO</h1><div class="sub">de Batismo</div>
    ${has?`<div class="mid"><div class="photo">${tornPhoto(e,uid)}</div>${txt}</div>`:txt}
-   <div class="foot"><div class="sig"><div class="line"></div><strong>PASTOR PRESIDENTE</strong><span>${pastor?esc(pastor):'Igreja Batista Shalom Ebenezer'}</span></div>
-   <div class="sig"><div class="line"></div><strong>SECRETARIA</strong><span>Registro nº ${reg} · Livro ${liv}</span></div></div></div>
+   <div class="foot"><div class="sig"><div class="line"></div><strong>PASTOR PRESIDENTE</strong><span>${esc(pastor||'Daude de Lima Júnior')}</span></div>
+   </div></div>
   ${SEAL.replace(/__U/g,uid)}</div>`;
 }
 $('certcss').textContent=CERT_CSS;
 
 /* ---------- estado do formulário ---------- */
 let editing=null, blob=null, photoUrl='', photoId='', photoData='', seed=Math.floor(Math.random()*1e6);
-const st=()=>({nome:$('nome').value,data:$('data').value,cidade:$('cidade').value,reg:$('reg').value,livro:$('livro').value,pastor:$('pastor').value,genero:$('genero').value,enq:$('enqs').value,photoUrl,seed});
+const st=()=>({nome:$('nome').value,data:$('data').value,cidade:$('cidade').value,reg:'',livro:'',pastor:$('pastor').value,genero:$('genero').value,enq:$('enqs').value,photoUrl,seed});
 function renderPv(){
   const pv=$('pv');pv.innerHTML=certHTML(st(),'pv');
   const cert=pv.firstElementChild;cert.style.transform=`scale(${pv.clientWidth/cert.offsetWidth})`;
 }
 new ResizeObserver(renderPv).observe($('pv'));
-['nome','data','cidade','reg','livro','pastor','genero','enqs'].forEach(i=>$(i).addEventListener('input',renderPv));
+['nome','data','cidade','pastor','genero','enqs'].forEach(i=>$(i).addEventListener('input',renderPv));
 
 function resizeImg(file,max,q){return new Promise((res,rej)=>{
   const url=URL.createObjectURL(file),im=new Image();
@@ -297,7 +293,7 @@ $('f').addEventListener('submit',async ev=>{
     if(wasEdit)showTab('lote');
   }catch(err){msg('err','Não foi possível enviar agora. Verifique a conexão e tente novamente.')}
   $('enviar').disabled=false});
-function resetForm(){editing=null;blob=null;photoId='';photoData='';$('f').reset();seed=Math.floor(Math.random()*1e6);setFoto('');
+function resetForm(){editing=null;blob=null;photoId='';photoData='';$('f').reset();$('pastor').value='Daude de Lima Júnior';seed=Math.floor(Math.random()*1e6);setFoto('');
   $('cancelar').classList.add('hide');$('enviar').textContent='Enviar dados';renderPv()}
 $('cancelar').onclick=()=>{resetForm();msg('','');showTab('lote')};
 
@@ -313,7 +309,7 @@ function renderLote(){
     const c0=document.createElement('td');const cb=document.createElement('input');cb.type='checkbox';cb.style.width='auto';cb.checked=sel.has(i.id);cb.setAttribute('aria-label','Selecionar '+i.nome);
     cb.onchange=()=>{cb.checked?sel.add(i.id):sel.delete(i.id);info()};c0.appendChild(cb);tr.appendChild(c0);
     const c1=document.createElement('td');if(urlOf(i)){const im=document.createElement('img');im.src=urlOf(i);im.alt='';c1.appendChild(im)}tr.appendChild(c1);
-    tr.appendChild(cell(i.nome));tr.appendChild(cell(i.data?fmtData(i.data):'—'));tr.appendChild(cell(i.cidade||'—'));tr.appendChild(cell(i.reg||'—'));
+    tr.appendChild(cell(i.nome));tr.appendChild(cell(i.data?fmtData(i.data):'—'));tr.appendChild(cell(i.cidade||'—'));
     const c6=document.createElement('td');c6.style.whiteSpace='nowrap';
     const ed=document.createElement('button');ed.className='btn sec sm';ed.textContent='Editar';ed.onclick=()=>editItem(i);
     const del=document.createElement('button');del.className='btn danger sm';del.textContent='Excluir';del.style.marginLeft='6px';
@@ -322,7 +318,7 @@ function renderLote(){
   info()}
 function info(){$('selinfo').textContent=sel.size?`${sel.size} selecionado(s) — a exportação usa só a seleção`:'Nenhum selecionado — a exportação usa todos'}
 $('all').onchange=e=>{sel=e.target.checked?new Set(items.map(i=>i.id)):new Set();renderLote()};
-function editItem(i){editing=i.id;$('nome').value=i.nome||'';$('data').value=i.data||'';$('cidade').value=i.cidade||'';$('reg').value=i.reg||'';$('livro').value=i.livro||'';$('pastor').value=i.pastor||'';$('genero').value=i.genero||'x';$('enqs').value=i.enq||'xMidYMid';
+function editItem(i){editing=i.id;$('nome').value=i.nome||'';$('data').value=i.data||'';$('cidade').value=i.cidade||'';$('pastor').value=i.pastor||'';$('genero').value=i.genero||'x';$('enqs').value=i.enq||'xMidYMid';
   seed=i.seed||seed;blob=null;photoId=i.photoId||'';photoData=i.photoData||'';setFoto(urlOf(i));$('cancelar').classList.remove('hide');$('enviar').textContent='Salvar alterações';msg('info','Editando o cadastro de '+i.nome);showTab('novo')}
 
 /* ---------- exportação ---------- */
@@ -358,7 +354,7 @@ async function doExport(mode,btn){
 $('exA5').onclick=e=>doExport('a5',e.currentTarget);$('exA4').onclick=e=>doExport('a4',e.currentTarget);
 $('exCsv').onclick=async e=>{const list=chosen();if(!list.length)return;
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const csv='﻿'+['Nome','Data do batismo','Cidade','Registro','Livro','Pastor'].map(q).join(';')+'\n'+list.map(i=>[i.nome,fmtData(i.data),i.cidade,i.reg,i.livro,i.pastor].map(q).join(';')).join('\n');
+  const csv='﻿'+['Nome','Data do batismo','Cidade','Pastor'].map(q).join(';')+'\n'+list.map(i=>[i.nome,fmtData(i.data),i.cidade,i.pastor].map(q).join(';')).join('\n');
   try{await save('batizados-ibase.csv',csv,'text/csv');$('exmsg').innerHTML='<div class="msg ok">Planilha baixada.</div>'}catch(err){$('exmsg').innerHTML='<div class="msg err">Não consegui baixar agora.</div>'}};
 
 /* ---------- abas ---------- */
