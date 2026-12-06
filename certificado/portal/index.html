@@ -62,10 +62,9 @@ form .btn{margin-top:14px}
   <img class="cert" id="rimg" alt="Seu certificado de batismo">
   <div class="actions">
     <a class="btn gold full" id="rfotos" target="_blank" rel="noopener">📷 Ver minhas fotos do batismo</a>
-    <button class="btn" id="dimg" type="button">Baixar certificado (imagem)</button>
-    <button class="btn" id="dpdf" type="button">Baixar certificado (PDF)</button>
+    <a class="btn full" id="dpdf" target="_blank" rel="noopener">⬇️ Baixar meu certificado (PDF)</a>
   </div>
-  <p class="hint" id="dhint">Se o download não funcionar no seu celular, toque e segure na imagem do certificado e escolha “Salvar imagem”.</p>
+  <p class="hint" id="dhint">O certificado abre no Google Drive: toque no ícone de download (⬇) para salvar. Para salvar como imagem, toque e segure na imagem acima e escolha “Salvar imagem”. O certificado também está na pasta das suas fotos.</p>
   <div id="dmsg" role="status"></div>
   <p class="verse">“Não to mandei eu? Sê forte e corajoso; não temas, nem te espantes, porque o SENHOR, teu Deus, é contigo por onde quer que andares.”<b>JOSUÉ 1:9</b></p>
   <div style="margin-top:20px"><button class="btn ghost" id="voltar" type="button" style="width:auto">Buscar outro nome</button></div>
@@ -73,7 +72,7 @@ form .btn{margin-top:14px}
 <p class="foot">IBASE · Rua Antonina, 307 · Santa Terezinha · Santo André - SP</p>
 
 <script>
-const D=[{"n": "Julia Tavares Alaniz Macedo", "img": "certs/julia-tavares-alaniz-macedo.jpg", "fotos": "https://drive.google.com/drive/folders/1kLr0NMrAiceru0F3HvXxKKPZoFTW33Dy"}, {"n": "Leandro Barbosa Silva", "img": "certs/leandro-barbosa-silva.jpg", "fotos": "https://drive.google.com/drive/folders/1Z_dnYxo3B2CIox-hulHnfX7zLZEJaEbh"}, {"n": "Lucca de Almeida David", "img": "certs/lucca-de-almeida-david.jpg", "fotos": "https://drive.google.com/drive/folders/1ALdfFCRcbyVxlNduJPyt2gVIqnJFlpL7"}, {"n": "Eduardo Barbosa Silva", "img": "certs/eduardo-barbosa-silva.jpg", "fotos": "https://drive.google.com/drive/folders/1K7HTigk1ItV2OoIA0_gjpEi4YwWs0aL2"}, {"n": "Lucas Cangani Feres", "img": "certs/lucas-cangani-feres.jpg", "fotos": "https://drive.google.com/drive/folders/1HV_rzkqG226Yt3--yRiu7FV84qqE6Zgk"}, {"n": "Samuel Clerice", "img": "certs/samuel-clerice.jpg", "fotos": "https://drive.google.com/drive/folders/1omUeHdNez8IrBMoFr2zRbcB9fuwQ4ETJ"}, {"n": "Evelyn Cardoso de Oliveira", "img": "certs/evelyn-cardoso-de-oliveira.jpg", "fotos": "https://drive.google.com/drive/folders/1RV0PujHZpviTeGS3mTRUY_w1_1_oY3AX"}, {"n": "Daniel Hernandes Silva", "img": "certs/daniel-hernandes-silva.jpg", "fotos": "https://drive.google.com/drive/folders/1rrCLpWGL3Nk4P-DkX6Q9C7dsRN-ornwk"}, {"n": "Eduardo Vieira de Sousa", "img": "certs/eduardo-vieira-de-sousa.jpg", "fotos": "https://drive.google.com/drive/folders/1HysuXFGsPSQPhLJH6BxylGdmoEENlzOQ"}, {"n": "Nicole Piccelli Silva", "img": "certs/nicole-piccelli-silva.jpg", "fotos": "https://drive.google.com/drive/folders/1L7ayfH08I_r9FT2jZG5Mx008cCbeVX5v"}];
+const D=[{"n": "Julia Tavares Alaniz Macedo", "img": "certs/julia-tavares-alaniz-macedo.jpg", "fotos": "https://drive.google.com/drive/folders/1kLr0NMrAiceru0F3HvXxKKPZoFTW33Dy", "pdf": "https://drive.google.com/file/d/1PEtDYfQTLrkjwfx6UDzaQoJ0gKi8xAAH/view"}, {"n": "Leandro Barbosa Silva", "img": "certs/leandro-barbosa-silva.jpg", "fotos": "https://drive.google.com/drive/folders/1Z_dnYxo3B2CIox-hulHnfX7zLZEJaEbh", "pdf": "https://drive.google.com/file/d/1yJlm1vUsdE0YAnxEKVO7pz8qDe1NweMA/view"}, {"n": "Lucca de Almeida David", "img": "certs/lucca-de-almeida-david.jpg", "fotos": "https://drive.google.com/drive/folders/1ALdfFCRcbyVxlNduJPyt2gVIqnJFlpL7", "pdf": "https://drive.google.com/file/d/1il16peV4YMkjFb71a4hp_-t9eH0K-hd_/view"}, {"n": "Eduardo Barbosa Silva", "img": "certs/eduardo-barbosa-silva.jpg", "fotos": "https://drive.google.com/drive/folders/1K7HTigk1ItV2OoIA0_gjpEi4YwWs0aL2", "pdf": "https://drive.google.com/file/d/1LmhzJnX_V_wPds6zSezOPS50OPul-9by/view"}, {"n": "Lucas Cangani Feres", "img": "certs/lucas-cangani-feres.jpg", "fotos": "https://drive.google.com/drive/folders/1HV_rzkqG226Yt3--yRiu7FV84qqE6Zgk", "pdf": "https://drive.google.com/file/d/16NeJn2P18_3Bgy6dUy6DaIqZLrKoBTBb/view"}, {"n": "Samuel Clerice", "img": "certs/samuel-clerice.jpg", "fotos": "https://drive.google.com/drive/folders/1omUeHdNez8IrBMoFr2zRbcB9fuwQ4ETJ", "pdf": "https://drive.google.com/file/d/18_km5iEw1EB1FVml3dJ122ACQniCEOQh/view"}, {"n": "Evelyn Cardoso de Oliveira", "img": "certs/evelyn-cardoso-de-oliveira.jpg", "fotos": "https://drive.google.com/drive/folders/1RV0PujHZpviTeGS3mTRUY_w1_1_oY3AX", "pdf": "https://drive.google.com/file/d/1Hjfi9JOUpNsnyXbDiufKLv1jh2beFw_i/view"}, {"n": "Daniel Hernandes Silva", "img": "certs/daniel-hernandes-silva.jpg", "fotos": "https://drive.google.com/drive/folders/1rrCLpWGL3Nk4P-DkX6Q9C7dsRN-ornwk", "pdf": "https://drive.google.com/file/d/1ffY0ifRQ-bJnu698ZIAwHv_3idcd3AqV/view"}, {"n": "Eduardo Vieira de Sousa", "img": "certs/eduardo-vieira-de-sousa.jpg", "fotos": "https://drive.google.com/drive/folders/1HysuXFGsPSQPhLJH6BxylGdmoEENlzOQ", "pdf": "https://drive.google.com/file/d/1nKuWXZkqDS8FcPQrhJ1dNSaLVitCz3LW/view"}, {"n": "Nicole Piccelli Silva", "img": "certs/nicole-piccelli-silva.jpg", "fotos": "https://drive.google.com/drive/folders/1L7ayfH08I_r9FT2jZG5Mx008cCbeVX5v", "pdf": "https://drive.google.com/file/d/1_RnVDjI33sSISgDwHi7RZ0UC7LVDQsTo/view"}];
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();
 const $=id=>document.getElementById(id);
 let cur=null;
@@ -87,21 +86,12 @@ function find(q){
   if(m.length>1)return {err:'Encontramos mais de uma pessoa com esse nome. Digite seu nome completo.'};
   return {err:'Não encontramos esse nome. Confira a grafia e digite seu nome completo. Se continuar sem aparecer, fale com a secretaria da igreja.'};
 }
-function show(p){cur=p;$('rn').textContent=p.n;$('rimg').src=p.img;$('rfotos').href=p.fotos;
+function show(p){cur=p;$('rn').textContent=p.n;$('rimg').src=p.img;$('rfotos').href=p.fotos;$('dpdf').href=p.pdf;
   $('busca').classList.add('hide');$('res').classList.remove('hide');$('dmsg').textContent='';window.scrollTo(0,0)}
 $('f').addEventListener('submit',e=>{e.preventDefault();const r=find($('nome').value);
   if(r.err){$('msg').innerHTML='<div class="msg"></div>';$('msg').firstChild.textContent=r.err;return}
   $('msg').innerHTML='';show(r.p)});
 $('voltar').onclick=()=>{$('res').classList.add('hide');$('busca').classList.remove('hide');$('nome').value='';$('nome').focus()};
-async function baixar(kind,btn){
-  const file=kind==='pdf'?cur.img.replace('certs/','pdf/').replace('.jpg','.pdf'):cur.img;
-  const nome='Certificado de Batismo - '+cur.n+(kind==='pdf'?'.pdf':'.jpg');
-  btn.disabled=true;
-  try{const dl=window.claude?await claude.use('downloads'):null;if(!dl)throw 0;
-    const b=await (await fetch(file)).blob();await dl.save({filename:nome,data:b});$('dmsg').innerHTML='';}
-  catch(e){$('dmsg').innerHTML='<div class="msg" style="background:#eef3f4;color:#375659">Não foi possível baixar direto por aqui. Toque e segure na imagem do certificado e escolha “Salvar imagem”.</div>'}
-  btn.disabled=false}
-$('dimg').onclick=e=>baixar('img',e.currentTarget);$('dpdf').onclick=e=>baixar('pdf',e.currentTarget);
 </script>
 </body>
 </html>

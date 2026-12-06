@@ -62,10 +62,9 @@ form .btn{margin-top:14px}
   <img class="cert" id="rimg" alt="Seu certificado de batismo">
   <div class="actions">
     <a class="btn gold full" id="rfotos" target="_blank" rel="noopener">📷 Ver minhas fotos do batismo</a>
-    <button class="btn" id="dimg" type="button">Baixar certificado (imagem)</button>
-    <button class="btn" id="dpdf" type="button">Baixar certificado (PDF)</button>
+    <a class="btn full" id="dpdf" target="_blank" rel="noopener">⬇️ Baixar meu certificado (PDF)</a>
   </div>
-  <p class="hint" id="dhint">Se o download não funcionar no seu celular, toque e segure na imagem do certificado e escolha “Salvar imagem”.</p>
+  <p class="hint" id="dhint">O certificado abre no Google Drive: toque no ícone de download (⬇) para salvar. Para salvar como imagem, toque e segure na imagem acima e escolha “Salvar imagem”. O certificado também está na pasta das suas fotos.</p>
   <div id="dmsg" role="status"></div>
   <p class="verse">“Não to mandei eu? Sê forte e corajoso; não temas, nem te espantes, porque o SENHOR, teu Deus, é contigo por onde quer que andares.”<b>JOSUÉ 1:9</b></p>
   <div style="margin-top:20px"><button class="btn ghost" id="voltar" type="button" style="width:auto">Buscar outro nome</button></div>
@@ -87,21 +86,12 @@ function find(q){
   if(m.length>1)return {err:'Encontramos mais de uma pessoa com esse nome. Digite seu nome completo.'};
   return {err:'Não encontramos esse nome. Confira a grafia e digite seu nome completo. Se continuar sem aparecer, fale com a secretaria da igreja.'};
 }
-function show(p){cur=p;$('rn').textContent=p.n;$('rimg').src=p.img;$('rfotos').href=p.fotos;
+function show(p){cur=p;$('rn').textContent=p.n;$('rimg').src=p.img;$('rfotos').href=p.fotos;$('dpdf').href=p.pdf;
   $('busca').classList.add('hide');$('res').classList.remove('hide');$('dmsg').textContent='';window.scrollTo(0,0)}
 $('f').addEventListener('submit',e=>{e.preventDefault();const r=find($('nome').value);
   if(r.err){$('msg').innerHTML='<div class="msg"></div>';$('msg').firstChild.textContent=r.err;return}
   $('msg').innerHTML='';show(r.p)});
 $('voltar').onclick=()=>{$('res').classList.add('hide');$('busca').classList.remove('hide');$('nome').value='';$('nome').focus()};
-async function baixar(kind,btn){
-  const file=kind==='pdf'?cur.img.replace('certs/','pdf/').replace('.jpg','.pdf'):cur.img;
-  const nome='Certificado de Batismo - '+cur.n+(kind==='pdf'?'.pdf':'.jpg');
-  btn.disabled=true;
-  try{const dl=window.claude?await claude.use('downloads'):null;if(!dl)throw 0;
-    const b=await (await fetch(file)).blob();await dl.save({filename:nome,data:b});$('dmsg').innerHTML='';}
-  catch(e){$('dmsg').innerHTML='<div class="msg" style="background:#eef3f4;color:#375659">Não foi possível baixar direto por aqui. Toque e segure na imagem do certificado e escolha “Salvar imagem”.</div>'}
-  btn.disabled=false}
-$('dimg').onclick=e=>baixar('img',e.currentTarget);$('dpdf').onclick=e=>baixar('pdf',e.currentTarget);
 </script>
 </body>
 </html>
