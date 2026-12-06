@@ -106,7 +106,7 @@ td img{width:38px;height:38px;object-fit:cover;border-radius:5px;display:block}
 </main>
 
 <script>
-const LOGO="data:image/png;base64,__LOGO__";
+const LOGO="data:image/jpeg;base64,__LOGOJ__";
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -124,7 +124,7 @@ const CERT_CSS=`
 .cert .corner{position:absolute;width:34mm;height:34mm}.cert .corner svg{width:100%;height:100%}
 .cert .tl{left:9mm;top:9mm}.cert .tr{right:9mm;top:9mm;transform:scaleX(-1)}.cert .bl{left:9mm;bottom:9mm;transform:scaleY(-1)}.cert .br{right:9mm;bottom:9mm;transform:scale(-1,-1)}
 .cert .content{position:absolute;inset:19mm 28mm 18mm;display:flex;flex-direction:column;align-items:center;text-align:center}
-.cert .logo{width:23mm;height:23mm;border-radius:5mm;box-shadow:0 1.2mm 3mm rgba(0,54,59,.35),0 0 0 .6mm var(--gold-l)}
+.cert .logo{width:23mm;height:23mm;border-radius:4mm;border:.55mm solid var(--gold-l);display:block}
 .cert .church{margin-top:2.4mm;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.42em;font-size:3.6mm;color:var(--teal);text-transform:uppercase;padding-left:.42em}
 .cert .church small{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;letter-spacing:.16em;font-size:3.5mm;color:var(--gold-d);text-transform:none;margin-top:.6mm}
 .cert .addr{font-family:'Cinzel',serif;font-size:2.5mm;letter-spacing:.14em;color:#5a7477;margin-top:.8mm}
@@ -150,7 +150,7 @@ const CERT_CSS=`
 .cert .sig{width:74mm;text-align:center}.cert .sig .line{border-top:.3mm solid var(--teal);margin-bottom:1.2mm}
 .cert .sig strong{display:block;font-family:'Cinzel',serif;font-size:3.1mm;letter-spacing:.2em;color:var(--teal);font-weight:600}
 .cert .sig span{font-style:italic;font-size:3.5mm;color:#5a7477}
-.cert .seal{position:absolute;left:65mm;bottom:19mm;transform:translateX(-50%);width:30mm;height:30mm;filter:drop-shadow(0 1mm 1.4mm rgba(80,55,10,.35))}
+.cert .seal{position:absolute;left:65mm;bottom:19mm;transform:translateX(-50%);width:30mm;height:30mm}
 /* modo com foto */
 .cert.ph .logo{width:16mm;height:16mm;border-radius:3.6mm}
 .cert.ph .church{margin-top:1.4mm;font-size:3.2mm}.cert.ph .church small{font-size:3.2mm}
