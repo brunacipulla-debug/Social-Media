@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBASE · Meu Certificado de Batismo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#014f55;--teal-d:#00363b;--gold:#b8913f;--gold-l:#e6c878;--cream:#fbf6ea;--ink:#16393c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+ background:radial-gradient(ellipse at top,#0a6f76 0%,var(--teal) 40%,var(--teal-d) 100%);display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
+.card{width:100%;max-width:560px;background:var(--cream);border-radius:18px;padding:30px 26px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;border:1px solid var(--gold-l)}
+.card.wide{max-width:900px}
+.logo{width:64px;height:64px;border-radius:14px;border:2px solid var(--gold-l)}
+.church{font:600 13px Cinzel,serif;letter-spacing:.35em;color:var(--teal);margin-top:10px}
+.church small{display:block;font:italic 500 15px 'Cormorant Garamond',serif;letter-spacing:.08em;color:#8a6a25;margin-top:3px}
+h1{font:700 26px Cinzel,serif;color:var(--teal-d);margin-top:18px;letter-spacing:.06em}
+.sub{font:34px 'Great Vibes',cursive;color:var(--gold);line-height:1}
+p.lead{margin:16px auto 0;max-width:420px;font-size:15px;line-height:1.5;color:#3a5a5d}
+form{margin-top:22px;text-align:left}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input{width:100%;font:16px Inter;padding:13px 14px;border:1px solid #d9d2bd;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus-visible,.btn:focus-visible{outline:2px solid #0a6f76;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px Inter;border:0;border-radius:11px;padding:13px 20px;cursor:pointer;background:var(--teal);color:#fff;text-decoration:none;width:100%}
+.btn:hover{background:var(--teal-d)}
+.btn.gold{background:linear-gradient(135deg,#d4ad5c,#b8913f);color:#2a1f08}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+form .btn{margin-top:14px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;text-align:left;background:#fbeaea;color:#8a2b2b}
+.hello{font:500 18px 'Cormorant Garamond',serif;font-style:italic;color:#3a5a5d;margin-top:6px}
+.name{font:clamp(30px,8vw,44px) 'Great Vibes',cursive;color:var(--teal-d);line-height:1.15}
+.cert{margin-top:18px;width:100%;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:block}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.actions .full{grid-column:1/-1}
+@media(max-width:560px){.actions{grid-template-columns:1fr}}
+.hint{font-size:12.5px;color:#6c8588;margin-top:10px}
+.verse{margin-top:22px;font:italic 500 16px/1.5 'Cormorant Garamond',serif;color:#47686b}
+.verse b{display:block;font:600 11px Cinzel,serif;letter-spacing:.3em;color:#8a6a25;margin-top:4px;font-style:normal}
+.foot{margin-top:22px;font-size:12px;color:rgba(255,255,255,.7);text-align:center}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<main class="card" id="busca">
+  <img class="logo" src="data:image/png;base64,__LOGO__" alt="Logo IBASE">
+  <div class="church">IBASE<small>Igreja Batista Shalom Ebenezer</small></div>
+  <h1>CERTIFICADO</h1><div class="sub">de Batismo</div>
+  <p class="lead">Digite seu nome completo para receber seu certificado e acessar as fotos do seu batismo.</p>
+  <form id="f" autocomplete="off">
+    <label for="nome">Seu nome completo</label>
+    <input id="nome" placeholder="Ex.: Maria da Silva" autocapitalize="words">
+    <button class="btn" type="submit">Ver meu certificado</button>
+    <div id="msg" role="alert"></div>
+  </form>
+</main>
+
+<main class="card wide hide" id="res">
+  <img class="logo" src="data:image/png;base64,__LOGO__" alt="Logo IBASE">
+  <div class="hello">Que alegria celebrar este dia com você,</div>
+  <div class="name" id="rn"></div>
+  <img class="cert" id="rimg" alt="Seu certificado de batismo">
+  <div class="actions">
+    <a class="btn gold full" id="rfotos" target="_blank" rel="noopener">📷 Ver minhas fotos do batismo</a>
+    <button class="btn" id="dimg" type="button">Baixar certificado (imagem)</button>
+    <button class="btn" id="dpdf" type="button">Baixar certificado (PDF)</button>
+  </div>
+  <p class="hint" id="dhint">Se o download não funcionar no seu celular, toque e segure na imagem do certificado e escolha “Salvar imagem”.</p>
+  <div id="dmsg" role="status"></div>
+  <p class="verse">“Não to mandei eu? Sê forte e corajoso; não temas, nem te espantes, porque o SENHOR, teu Deus, é contigo por onde quer que andares.”<b>JOSUÉ 1:9</b></p>
+  <div style="margin-top:20px"><button class="btn ghost" id="voltar" type="button" style="width:auto">Buscar outro nome</button></div>
+</main>
+<p class="foot">IBASE · Rua Antonina, 307 · Santa Terezinha · Santo André - SP</p>
+
+<script>
+const D=__DATA__;
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();
+const $=id=>document.getElementById(id);
+let cur=null;
+function find(q){
+  const t=norm(q);if(!t)return {err:'Digite seu nome para continuar.'};
+  const ex=D.filter(p=>norm(p.n)===t);if(ex.length===1)return {p:ex[0]};
+  const tk=t.split(' ').filter(w=>w.length>1&&!['de','da','do','das','dos','e'].includes(w));
+  if(tk.length<2)return {err:'Digite seu nome e sobrenome, como está no seu cadastro.'};
+  const m=D.filter(p=>{const w=norm(p.n).split(' ');return tk.every(x=>w.includes(x))});
+  if(m.length===1)return {p:m[0]};
+  if(m.length>1)return {err:'Encontramos mais de uma pessoa com esse nome. Digite seu nome completo.'};
+  return {err:'Não encontramos esse nome. Confira a grafia e digite seu nome completo. Se continuar sem aparecer, fale com a secretaria da igreja.'};
+}
+function show(p){cur=p;$('rn').textContent=p.n;$('rimg').src=p.img;$('rfotos').href=p.fotos;
+  $('busca').classList.add('hide');$('res').classList.remove('hide');$('dmsg').textContent='';window.scrollTo(0,0)}
+$('f').addEventListener('submit',e=>{e.preventDefault();const r=find($('nome').value);
+  if(r.err){$('msg').innerHTML='<div class="msg"></div>';$('msg').firstChild.textContent=r.err;return}
+  $('msg').innerHTML='';show(r.p)});
+$('voltar').onclick=()=>{$('res').classList.add('hide');$('busca').classList.remove('hide');$('nome').value='';$('nome').focus()};
+async function baixar(kind,btn){
+  const file=kind==='pdf'?cur.img.replace('certs/','pdf/').replace('.jpg','.pdf'):cur.img;
+  const nome='Certificado de Batismo - '+cur.n+(kind==='pdf'?'.pdf':'.jpg');
+  btn.disabled=true;
+  try{const dl=window.claude?await claude.use('downloads'):null;if(!dl)throw 0;
+    const b=await (await fetch(file)).blob();await dl.save({filename:nome,data:b});$('dmsg').innerHTML='';}
+  catch(e){$('dmsg').innerHTML='<div class="msg" style="background:#eef3f4;color:#375659">Não foi possível baixar direto por aqui. Toque e segure na imagem do certificado e escolha “Salvar imagem”.</div>'}
+  btn.disabled=false}
+$('dimg').onclick=e=>baixar('img',e.currentTarget);$('dpdf').onclick=e=>baixar('pdf',e.currentTarget);
+</script>
+</body>
+</html>
