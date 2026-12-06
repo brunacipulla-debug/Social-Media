@@ -75,7 +75,7 @@ td img{width:38px;height:38px;object-fit:cover;border-radius:5px;display:block}
          <select id="genero"><option value="o">batizado</option><option value="a">batizada</option><option value="x">batizado(a)</option></select></div>
      </div>
      <label for="cidade">Cidade</label>
-     <input id="cidade" maxlength="40" placeholder="Ex.: São Paulo - SP">
+     <input id="cidade" maxlength="40" value="Santo André - SP">
      <label for="pastor">Nome do pastor (assinatura)</label>
      <input id="pastor" maxlength="50" value="Daude de Lima Júnior">
      <label for="foto">Foto do batismo</label>
@@ -127,6 +127,8 @@ const CERT_CSS=`
 .cert .logo{width:23mm;height:23mm;border-radius:5mm;box-shadow:0 1.2mm 3mm rgba(0,54,59,.35),0 0 0 .6mm var(--gold-l)}
 .cert .church{margin-top:2.4mm;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.42em;font-size:3.6mm;color:var(--teal);text-transform:uppercase;padding-left:.42em}
 .cert .church small{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;letter-spacing:.16em;font-size:3.5mm;color:var(--gold-d);text-transform:none;margin-top:.6mm}
+.cert .addr{font-family:'Cinzel',serif;font-size:2.5mm;letter-spacing:.14em;color:#5a7477;margin-top:.8mm}
+.cert.ph .addr{font-size:2.3mm;margin-top:.5mm}
 .cert .rule{display:flex;align-items:center;gap:3mm;margin:3mm 0 1mm;width:100mm}
 .cert .rule i{flex:1;height:.25mm;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .cert .rule b{width:2.2mm;height:2.2mm;background:var(--gold);transform:rotate(45deg)}
@@ -226,7 +228,7 @@ function certHTML(e,uid){
    <p class="verse"><b class="lemb">Quando a dificuldade vier, lembre-se do dia em que você escolheu Jesus e siga em frente.</b>“Não to mandei eu? Sê forte e corajoso; não temas, nem te espantes, porque o SENHOR, teu Deus, é contigo por onde&nbsp;quer&nbsp;que&nbsp;andares.”<span>JOSUÉ 1:9</span></p></div>`;
   return `<div class="cert${has?' ph':''}"><div class="frame"></div><div class="frame2"></div><div class="frame3"></div>
   ${ORN.replace(/__U/g,uid)}
-  <div class="content"><img class="logo" src="${LOGO}" alt="IBASE"><div class="church">IBASE<small>Igreja Batista Shalom Ebenezer</small></div>
+  <div class="content"><img class="logo" src="${LOGO}" alt="IBASE"><div class="church">IBASE<small>Igreja Batista Shalom Ebenezer</small></div><div class="addr">Rua Antonina, 307 · Santo André - SP · CEP 09210-330</div>
    <div class="rule"><i></i><b></b><i></i></div><h1>CERTIFICADO</h1><div class="sub">de Batismo</div>
    ${has?`<div class="mid"><div class="photo">${tornPhoto(e,uid)}</div>${txt}</div>`:txt}
    <div class="foot"><div class="sig"><div class="line"></div><strong>PASTOR PRESIDENTE</strong><span>${esc(pastor||'Daude de Lima Júnior')}</span></div>
@@ -293,7 +295,7 @@ $('f').addEventListener('submit',async ev=>{
     if(wasEdit)showTab('lote');
   }catch(err){msg('err','Não foi possível enviar agora. Verifique a conexão e tente novamente.')}
   $('enviar').disabled=false});
-function resetForm(){editing=null;blob=null;photoId='';photoData='';$('f').reset();$('pastor').value='Daude de Lima Júnior';seed=Math.floor(Math.random()*1e6);setFoto('');
+function resetForm(){editing=null;blob=null;photoId='';photoData='';$('f').reset();$('cidade').value='Santo André - SP';$('pastor').value='Daude de Lima Júnior';seed=Math.floor(Math.random()*1e6);setFoto('');
   $('cancelar').classList.add('hide');$('enviar').textContent='Enviar dados';renderPv()}
 $('cancelar').onclick=()=>{resetForm();msg('','');showTab('lote')};
 
