@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Folha A4 com 2 certificados A5 – IBASE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  .a5{position:relative;width:210mm;height:148.5mm;overflow:hidden;background:#fff}
+  .a5 .cert{transform:scale(.70707);transform-origin:0 0;box-shadow:none}
+  .sheet{position:relative;width:210mm;height:297mm;background:#fff;display:flex;flex-direction:column;margin:0 auto}
+  .sheet .a5{height:148.5mm;flex:none}
+  .cut{position:absolute;left:0;right:0;top:148.5mm;border-top:.3mm dashed #999;z-index:9}
+  .cut::before{content:"✂ cortar aqui";position:absolute;left:3mm;top:-3.2mm;font:2.6mm sans-serif;color:#888;background:#fff;padding:0 1mm}
+  @media screen{.sheet{box-shadow:0 10px 40px rgba(0,0,0,.25)}}
+
+  :root{
+    --teal:#014f55; --teal-d:#00363b; --teal-l:#0a6f76;
+    --gold:#b8913f; --gold-l:#e6c878; --gold-d:#8a6a25;
+    --cream:#fbf6ea; --ink:#16393c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#d9d4c7}
+  body{display:flex;justify-content:center;padding:24px 0}
+  .cert{
+    position:relative;width:297mm;height:210mm;overflow:hidden;
+    background:
+      radial-gradient(ellipse at center, #fffdf6 0%, var(--cream) 60%, #f1e8cf 100%);
+    font-family:'Cormorant Garamond','Liberation Serif',Georgia,serif;color:var(--ink);
+    box-shadow:0 10px 40px rgba(0,0,0,.25);
+  }
+  @media print{ html,body{background:none} body{padding:0} .cert{box-shadow:none} }
+
+  /* moldura */
+  .frame{position:absolute;inset:7mm;border:3.2mm solid var(--teal);}
+  .frame::before{content:"";position:absolute;inset:1.2mm;border:.5mm solid var(--gold-l);}
+  .frame2{position:absolute;inset:14mm;border:.35mm solid var(--gold);}
+  .frame3{position:absolute;inset:15.6mm;border:.2mm solid var(--gold-l);}
+
+  /* marca d'água */
+  .wm{position:absolute;left:50%;top:50%;width:120mm;height:120mm;transform:translate(-50%,-50%);
+      opacity:.045;filter:grayscale(1);}
+  .wm img{width:100%;border-radius:14%}
+
+  /* cantos */
+  .corner{position:absolute;width:34mm;height:34mm}
+  .corner svg{width:100%;height:100%}
+  .tl{left:9mm;top:9mm}
+  .tr{right:9mm;top:9mm;transform:scaleX(-1)}
+  .bl{left:9mm;bottom:9mm;transform:scaleY(-1)}
+  .br{right:9mm;bottom:9mm;transform:scale(-1,-1)}
+
+  .content{position:absolute;inset:19mm 28mm 18mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+  .logo{width:23mm;height:23mm;border-radius:5mm;box-shadow:0 1.2mm 3mm rgba(0,54,59,.35),0 0 0 .6mm var(--gold-l);}
+  .church{margin-top:2.4mm;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.42em;font-size:3.6mm;color:var(--teal);text-transform:uppercase;padding-left:.42em}
+  .church small{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;letter-spacing:.16em;font-size:3.5mm;color:var(--gold-d);text-transform:none;margin-top:.6mm}
+
+  .rule{display:flex;align-items:center;gap:3mm;margin:3mm 0 1mm;width:100mm}
+  .rule i{flex:1;height:.25mm;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .rule b{width:2.2mm;height:2.2mm;background:var(--gold);transform:rotate(45deg)}
+
+  h1{font-family:'Cinzel',serif;font-weight:700;font-size:13.5mm;letter-spacing:.12em;line-height:1.05;padding-left:.12em;
+     background:linear-gradient(180deg,var(--teal-l) 0%,var(--teal-d) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:1mm}
+  .sub{font-family:'Great Vibes',cursive;font-size:10mm;color:var(--gold);line-height:1;margin-top:-.5mm}
+
+  .certify{margin-top:4mm;font-style:italic;font-size:4.6mm;letter-spacing:.06em;color:#3a5a5d}
+  .name{margin-top:1.5mm;width:175mm;border-bottom:.35mm solid var(--gold);padding-bottom:.6mm;font-family:'Great Vibes',cursive;font-size:14mm;line-height:1.15;color:var(--teal-d);min-height:17mm}
+  .name:empty::before{content:"Nome completo do batizando";color:#c9c2ad;font-size:8mm;font-family:'Cormorant Garamond',serif;font-style:italic}
+
+  .body{margin-top:3.6mm;max-width:195mm;font-size:4.6mm;line-height:1.55;font-weight:500}
+  .body em{color:var(--teal);font-weight:600}
+  .fill{display:inline-block;min-width:34mm;border-bottom:.25mm solid var(--gold);height:4.6mm;vertical-align:baseline;margin:0 1mm}
+
+  .verse{margin-top:3.2mm;max-width:190mm;font-style:italic;font-size:4mm;line-height:1.45;color:#47686b}
+  .verse span{display:block;font-family:'Cinzel',serif;font-style:normal;font-size:2.9mm;letter-spacing:.3em;color:var(--gold-d);margin-top:.8mm}
+
+  /* rodapé */
+  .foot{position:absolute;left:0;right:0;bottom:6mm;display:flex;justify-content:space-between;align-items:flex-end}
+  .sig{width:74mm;text-align:center}
+  .sig .line{border-top:.3mm solid var(--teal);margin-bottom:1.2mm}
+  .sig strong{display:block;font-family:'Cinzel',serif;font-size:3.1mm;letter-spacing:.2em;color:var(--teal);font-weight:600}
+  .sig span{font-style:italic;font-size:3.5mm;color:#5a7477}
+  .date{position:absolute;left:50%;bottom:30mm;transform:translateX(-50%);font-size:4.2mm;font-style:italic;color:#3a5a5d;white-space:nowrap}
+  .date .fill{min-width:24mm}
+
+  /* selo */
+  .seal{position:absolute;left:50%;bottom:19mm;transform:translateX(-50%);width:30mm;height:30mm;filter:drop-shadow(0 1mm 1.4mm rgba(80,55,10,.35))}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="a5"><div class="cert">
+  
+  <div class="frame"></div><div class="frame2"></div><div class="frame3"></div>
+
+  <!-- ornamento de canto -->
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c878"/><stop offset=".5" stop-color="#b8913f"/><stop offset="1" stop-color="#8a6a25"/></linearGradient>
+    <symbol id="orn" viewBox="0 0 100 100">
+      <path d="M6 94 V30 Q6 6 30 6 H94" fill="none" stroke="url(#g)" stroke-width="1.6"/>
+      <path d="M13 94 V34 Q13 13 34 13 H94" fill="none" stroke="url(#g)" stroke-width=".6"/>
+      <path d="M22 22 q14 0 16 14 q-12 -2 -16 -14z M22 22 q0 14 14 16 q-2 -12 -14 -16z" fill="url(#g)"/>
+      <path d="M40 22 q10 -6 18 0 q-8 6 -18 0z M22 40 q-6 10 0 18 q6 -8 0 -18z" fill="url(#g)"/>
+      <path d="M62 13 q12 0 20 0" stroke="url(#g)" stroke-width=".8" fill="none"/>
+      <circle cx="22" cy="22" r="2.6" fill="#014f55"/>
+      <circle cx="70" cy="13" r="1.6" fill="url(#g)"/><circle cx="13" cy="70" r="1.6" fill="url(#g)"/>
+      <circle cx="88" cy="13" r="1.1" fill="url(#g)"/><circle cx="13" cy="88" r="1.1" fill="url(#g)"/>
+    </symbol>
+  </defs></svg>
+  <div class="corner tl"><svg><use href="#orn"/></svg></div>
+  <div class="corner tr"><svg><use href="#orn"/></svg></div>
+  <div class="corner bl"><svg><use href="#orn"/></svg></div>
+  <div class="corner br"><svg><use href="#orn"/></svg></div>
+
+  <div class="content">
+    <img class="logo" src="logo-ibase.png" alt="IBASE">
+    <div class="church">IBASE<small>Igreja Batista Shalom Ebenezer</small></div>
+    <div class="rule"><i></i><b></b><i></i></div>
+    <h1>CERTIFICADO</h1>
+    <div class="sub">de Batismo</div>
+
+    <div class="certify">Certificamos, para a glória de Deus, que</div>
+    <div class="name" contenteditable="true" spellcheck="false"></div>
+
+    <p class="body">
+      tendo professado publicamente sua fé em <em>Jesus Cristo</em> como Senhor e Salvador,
+      foi batizado(a) por imersão, em nome do <em>Pai</em>, do <em>Filho</em> e do <em>Espírito Santo</em>,
+      em <span class="fill"></span> de <span class="fill"></span> de <span class="fill" style="min-width:20mm"></span>,
+      nesta igreja, e recebido(a) como membro do corpo de Cristo.
+    </p>
+
+    <p class="verse">“Fomos, pois, sepultados com ele na morte pelo batismo, para que, assim como Cristo foi ressuscitado dentre os mortos, andemos nós também em novidade de vida.”<span>ROMANOS 6:4</span></p>
+
+    <div class="foot">
+      <div class="sig"><div class="line"></div><strong>PASTOR PRESIDENTE</strong><span>Igreja Batista Shalom Ebenezer</span></div>
+      <div class="sig"><div class="line"></div><strong>SECRETARIA</strong><span>Registro nº ________ · Livro ____</span></div>
+    </div>
+  </div>
+
+  <!-- selo dourado -->
+  <svg class="seal" viewBox="0 0 200 200">
+    <defs>
+      <radialGradient id="sg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f4dd9a"/><stop offset=".55" stop-color="#c39a45"/><stop offset="1" stop-color="#8a6a25"/></radialGradient>
+      <path id="arc" d="M100 100 m-66 0 a66 66 0 1 1 132 0 a66 66 0 1 1 -132 0"/>
+    </defs>
+    <path d="M62 150 L48 198 L74 184 L90 198 L98 150z" fill="#014f55"/>
+    <path d="M138 150 L152 198 L126 184 L110 198 L102 150z" fill="#0a6f76"/>
+    <g>
+      <circle cx="100" cy="92" r="84" fill="url(#sg)"/>
+      <g fill="url(#sg)" stroke="#8a6a25" stroke-width=".6">
+        <circle cx="100" cy="8" r="4"/><circle cx="184" cy="92" r="4"/><circle cx="16" cy="92" r="4"/><circle cx="100" cy="176" r="4"/>
+      </g>
+      <circle cx="100" cy="92" r="76" fill="none" stroke="#fff3c9" stroke-width="1.2"/>
+      <circle cx="100" cy="92" r="58" fill="#014f55" stroke="#fff3c9" stroke-width="1.6"/>
+      <circle cx="100" cy="92" r="53" fill="none" stroke="#e6c878" stroke-width=".6" stroke-dasharray="1.5 2.5"/>
+      <!-- gota -->
+      <path d="M100 58 C100 58 78 84 78 98 a22 22 0 0 0 44 0 C122 84 100 58 100 58z" fill="none" stroke="#f4dd9a" stroke-width="2.2"/>
+      <!-- cruz -->
+      <path d="M97 78 h6 v10 h10 v6 h-10 v22 h-6 v-22 h-10 v-6 h10z" fill="#f4dd9a"/>
+      <!-- ondas -->
+      <path d="M72 128 q7 -6 14 0 t14 0 t14 0 t14 0" fill="none" stroke="#e6c878" stroke-width="1.6" stroke-linecap="round"/>
+      <text font-family="Cinzel,serif" font-size="11" font-weight="700" letter-spacing="2.2" textLength="400" lengthAdjust="spacing" fill="#4a3510">
+        <textPath href="#arc" startOffset="2%">IBASE · BATISMO · FÉ · NOVA VIDA · </textPath>
+      </text>
+    </g>
+  </svg>
+
+  <div class="date"></div>
+</div></div>
+<div class="a5"><div class="cert">
+  
+  <div class="frame"></div><div class="frame2"></div><div class="frame3"></div>
+
+  <!-- ornamento de canto -->
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c878"/><stop offset=".5" stop-color="#b8913f"/><stop offset="1" stop-color="#8a6a25"/></linearGradient>
+    <symbol id="orn" viewBox="0 0 100 100">
+      <path d="M6 94 V30 Q6 6 30 6 H94" fill="none" stroke="url(#g)" stroke-width="1.6"/>
+      <path d="M13 94 V34 Q13 13 34 13 H94" fill="none" stroke="url(#g)" stroke-width=".6"/>
+      <path d="M22 22 q14 0 16 14 q-12 -2 -16 -14z M22 22 q0 14 14 16 q-2 -12 -14 -16z" fill="url(#g)"/>
+      <path d="M40 22 q10 -6 18 0 q-8 6 -18 0z M22 40 q-6 10 0 18 q6 -8 0 -18z" fill="url(#g)"/>
+      <path d="M62 13 q12 0 20 0" stroke="url(#g)" stroke-width=".8" fill="none"/>
+      <circle cx="22" cy="22" r="2.6" fill="#014f55"/>
+      <circle cx="70" cy="13" r="1.6" fill="url(#g)"/><circle cx="13" cy="70" r="1.6" fill="url(#g)"/>
+      <circle cx="88" cy="13" r="1.1" fill="url(#g)"/><circle cx="13" cy="88" r="1.1" fill="url(#g)"/>
+    </symbol>
+  </defs></svg>
+  <div class="corner tl"><svg><use href="#orn"/></svg></div>
+  <div class="corner tr"><svg><use href="#orn"/></svg></div>
+  <div class="corner bl"><svg><use href="#orn"/></svg></div>
+  <div class="corner br"><svg><use href="#orn"/></svg></div>
+
+  <div class="content">
+    <img class="logo" src="logo-ibase.png" alt="IBASE">
+    <div class="church">IBASE<small>Igreja Batista Shalom Ebenezer</small></div>
+    <div class="rule"><i></i><b></b><i></i></div>
+    <h1>CERTIFICADO</h1>
+    <div class="sub">de Batismo</div>
+
+    <div class="certify">Certificamos, para a glória de Deus, que</div>
+    <div class="name" contenteditable="true" spellcheck="false"></div>
+
+    <p class="body">
+      tendo professado publicamente sua fé em <em>Jesus Cristo</em> como Senhor e Salvador,
+      foi batizado(a) por imersão, em nome do <em>Pai</em>, do <em>Filho</em> e do <em>Espírito Santo</em>,
+      em <span class="fill"></span> de <span class="fill"></span> de <span class="fill" style="min-width:20mm"></span>,
+      nesta igreja, e recebido(a) como membro do corpo de Cristo.
+    </p>
+
+    <p class="verse">“Fomos, pois, sepultados com ele na morte pelo batismo, para que, assim como Cristo foi ressuscitado dentre os mortos, andemos nós também em novidade de vida.”<span>ROMANOS 6:4</span></p>
+
+    <div class="foot">
+      <div class="sig"><div class="line"></div><strong>PASTOR PRESIDENTE</strong><span>Igreja Batista Shalom Ebenezer</span></div>
+      <div class="sig"><div class="line"></div><strong>SECRETARIA</strong><span>Registro nº ________ · Livro ____</span></div>
+    </div>
+  </div>
+
+  <!-- selo dourado -->
+  <svg class="seal" viewBox="0 0 200 200">
+    <defs>
+      <radialGradient id="sg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f4dd9a"/><stop offset=".55" stop-color="#c39a45"/><stop offset="1" stop-color="#8a6a25"/></radialGradient>
+      <path id="arc" d="M100 100 m-66 0 a66 66 0 1 1 132 0 a66 66 0 1 1 -132 0"/>
+    </defs>
+    <path d="M62 150 L48 198 L74 184 L90 198 L98 150z" fill="#014f55"/>
+    <path d="M138 150 L152 198 L126 184 L110 198 L102 150z" fill="#0a6f76"/>
+    <g>
+      <circle cx="100" cy="92" r="84" fill="url(#sg)"/>
+      <g fill="url(#sg)" stroke="#8a6a25" stroke-width=".6">
+        <circle cx="100" cy="8" r="4"/><circle cx="184" cy="92" r="4"/><circle cx="16" cy="92" r="4"/><circle cx="100" cy="176" r="4"/>
+      </g>
+      <circle cx="100" cy="92" r="76" fill="none" stroke="#fff3c9" stroke-width="1.2"/>
+      <circle cx="100" cy="92" r="58" fill="#014f55" stroke="#fff3c9" stroke-width="1.6"/>
+      <circle cx="100" cy="92" r="53" fill="none" stroke="#e6c878" stroke-width=".6" stroke-dasharray="1.5 2.5"/>
+      <!-- gota -->
+      <path d="M100 58 C100 58 78 84 78 98 a22 22 0 0 0 44 0 C122 84 100 58 100 58z" fill="none" stroke="#f4dd9a" stroke-width="2.2"/>
+      <!-- cruz -->
+      <path d="M97 78 h6 v10 h10 v6 h-10 v22 h-6 v-22 h-10 v-6 h10z" fill="#f4dd9a"/>
+      <!-- ondas -->
+      <path d="M72 128 q7 -6 14 0 t14 0 t14 0 t14 0" fill="none" stroke="#e6c878" stroke-width="1.6" stroke-linecap="round"/>
+      <text font-family="Cinzel,serif" font-size="11" font-weight="700" letter-spacing="2.2" textLength="400" lengthAdjust="spacing" fill="#4a3510">
+        <textPath href="#arc" startOffset="2%">IBASE · BATISMO · FÉ · NOVA VIDA · </textPath>
+      </text>
+    </g>
+  </svg>
+
+  <div class="date"></div>
+</div></div>
+<div class="cut"></div></div>
+</body>
+</html>
