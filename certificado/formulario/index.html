@@ -140,7 +140,7 @@ const CERT_CSS=`
 .cert .body em{color:var(--teal);font-weight:600}
 .cert .fill{display:inline-block;min-width:30mm;border-bottom:.25mm solid var(--gold);height:4.6mm;vertical-align:baseline;margin:0 1mm}
 .cert .val{font-weight:700;color:var(--teal-d)}
-.cert .verse{margin-top:2.4mm;max-width:190mm;font-style:italic;font-size:4mm;line-height:1.45;color:#47686b}
+.cert .verse{margin-top:2.4mm;text-wrap:balance;max-width:190mm;font-style:italic;font-size:4mm;line-height:1.45;color:#47686b}
 .cert .verse .lemb{display:block;font-style:normal;font-weight:600;color:var(--teal-l);font-size:4.2mm;margin-bottom:1mm}
 .cert.ph .verse .lemb{font-size:3.8mm}
 .cert .verse span{display:block;font-family:'Cinzel',serif;font-style:normal;font-size:2.9mm;letter-spacing:.3em;color:var(--gold-d);margin-top:.8mm}
@@ -223,7 +223,7 @@ function certHTML(e,uid){
   const txt=`<div class="txt"><div class="certify">Certificamos, para a glória de Deus, que</div>
    <div class="name ${ncls}">${esc(nm)}</div>
    <p class="body">tendo professado publicamente sua fé em <em>Jesus Cristo</em> como Senhor e Salvador, foi ${batiz} por imersão, em nome do <em>Pai</em>, do <em>Filho</em> e do <em>Espírito Santo</em>, em ${dv}, em ${cv}, e ${receb} como membro do corpo de Cristo.</p>
-   <p class="verse"><b class="lemb">Quando a dificuldade vier, lembre-se do dia em que você escolheu Jesus e siga em frente.</b>“Não to mandei eu? Sê forte e corajoso; não temas, nem te espantes, porque o SENHOR, teu Deus, é contigo por onde quer que andares.”<span>JOSUÉ 1:9</span></p></div>`;
+   <p class="verse"><b class="lemb">Quando a dificuldade vier, lembre-se do dia em que você escolheu Jesus e siga em frente.</b>“Não to mandei eu? Sê forte e corajoso; não temas, nem te espantes, porque o SENHOR, teu Deus, é contigo por onde&nbsp;quer&nbsp;que&nbsp;andares.”<span>JOSUÉ 1:9</span></p></div>`;
   return `<div class="cert${has?' ph':''}"><div class="frame"></div><div class="frame2"></div><div class="frame3"></div>
   ${ORN.replace(/__U/g,uid)}
   <div class="content"><img class="logo" src="${LOGO}" alt="IBASE"><div class="church">IBASE<small>Igreja Batista Shalom Ebenezer</small></div>
